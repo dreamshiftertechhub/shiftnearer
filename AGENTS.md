@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Dreamshifter marketplace structure
+- Keep the Lagos marketplace and its client flows together in the `/` route with styles and visual tokens in `src/styles.css`, because the first experience is a single coherent browse-and-book workflow.
