@@ -381,14 +381,29 @@ function Index() {
             <BookingsScreen bookings={bookings} onExplore={() => changeView("home")} />
           )}
           {view === "messages" && (
-            <MessagesScreen
-              provider={activeChat}
-              message={message}
-              setMessage={setMessage}
-              sentMessages={sentMessages}
-              onSubmit={submitMessage}
-              onExplore={() => changeView("home")}
-            />
+            activeChat ? (
+              <MessagesScreen
+                provider={activeChat}
+                message={message}
+                setMessage={setMessage}
+                sentMessages={sentMessages}
+                onSubmit={submitMessage}
+                onExplore={() => changeView("home")}
+              />
+            ) : (
+              <section className="standalone-view">
+                <span className="section-eyebrow">THE GOOD CONVERSATIONS</span>
+                <div className="standalone-heading">
+                  <div>
+                    <h1>Messages</h1>
+                    <p>Your conversations with local professionals will appear here.</p>
+                  </div>
+                </div>
+                <Button onClick={() => changeView("home")}>
+                  Discover local pros <ArrowRight size={16} />
+                </Button>
+              </section>
+            )
           )}
         </main>
         <MobileNavigation view={view} onSelect={changeView} />
