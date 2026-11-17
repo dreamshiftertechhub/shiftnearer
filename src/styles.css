@@ -423,6 +423,23 @@
 .chat-composer button { width: 36px; height: 36px; flex: 0 0 auto; }
 .messages-explore { height: 32px; gap: 7px; margin-top: 12px; padding: 0 3px; color: var(--primary); font-size: 9px; }
 .mobile-navigation, .topbar-mobile-brand { display: none; }
+.sidebar-profile { width: 100%; justify-content: flex-start; color: var(--foreground); text-align: left; }
+.sidebar-profile:hover { background: var(--secondary); }
+.topbar-avatar { padding: 0; cursor: pointer; }
+.profile-view, .vendor-view { max-width: 760px; }
+.profile-summary { display: flex; align-items: center; gap: 14px; margin-top: 24px; border-bottom: 1px solid var(--market-border); padding: 0 0 22px; }
+.profile-large-avatar { width: 56px; height: 56px; font-size: 15px; }
+.profile-summary h2, .profile-summary p { margin: 0; }
+.profile-summary h2 { font-size: 17px; }
+.profile-summary p { margin-top: 4px; color: var(--muted-foreground); font-size: 11px; }
+.account-mode-badge { margin-left: auto; border-radius: 99px; background: var(--mint); padding: 7px 11px; color: var(--primary); font-size: 10px; font-weight: 600; }
+.account-mode-panel, .vendor-mode-notice { display: flex; align-items: center; gap: 16px; margin-top: 22px; border: 1px solid var(--market-border); border-radius: 9px; background: var(--market-paper); padding: 19px; }
+.account-mode-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 8px; background: var(--mint); color: var(--primary); }
+.account-mode-copy, .vendor-mode-notice > div { flex: 1; }
+.account-mode-copy h2, .vendor-mode-notice h2 { margin: 0; font-size: 13px; }
+.account-mode-copy p, .vendor-mode-notice p { margin: 5px 0 0; color: var(--muted-foreground); font-size: 10px; line-height: 1.6; }
+.account-mode-panel > button, .vendor-mode-notice > button { min-height: 36px; flex: 0 0 auto; gap: 8px; font-size: 10px; }
+.vendor-mode-notice { margin-top: 25px; }
 .booking-dialog { max-width: 430px; gap: 13px; border: 1px solid var(--market-border); border-radius: 12px; background: var(--market-paper); padding: 25px; }
 .booking-dialog > .section-eyebrow { color: var(--primary); }
 .booking-dialog h2 { font-family: var(--font-display); font-size: 28px; font-weight: 400; line-height: 1.05; }
@@ -547,6 +564,10 @@
   .mobile-navigation .nav-item.is-current { background: transparent; color: var(--primary); }
   .mobile-navigation .nav-unread { position: absolute; top: 3px; left: calc(50% + 8px); width: 5px; height: 5px; }
   .standalone-view { margin-top: 4px; }
+  .profile-summary { margin-top: 18px; }
+  .account-mode-panel, .vendor-mode-notice { align-items: flex-start; flex-wrap: wrap; gap: 12px; padding: 15px; }
+  .account-mode-panel > button, .vendor-mode-notice > button { width: 100%; justify-content: center; }
+  .vendor-mode-notice > div { flex-basis: calc(100% - 55px); }
   .standalone-heading { align-items: flex-start; flex-direction: column; gap: 13px; }
   .standalone-heading h1 { font-size: 37px; }
   .standalone-heading p { max-width: 310px; line-height: 1.55; }

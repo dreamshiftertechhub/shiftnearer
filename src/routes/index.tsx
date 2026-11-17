@@ -23,6 +23,7 @@ import {
   Sparkles,
   Star,
   Truck,
+  UserRound,
   Zap,
   Scissors,
 } from "lucide-react";
@@ -69,7 +70,8 @@ type ServiceCategory =
   | "Laundry"
   | "AC repair"
   | "Events";
-type AppView = "home" | "bookings" | "messages" | "saved";
+type AppView = "home" | "bookings" | "messages" | "saved" | "profile" | "vendor";
+type AccountMode = "customer" | "vendor";
 
 type Provider = {
   id: number;
@@ -193,8 +195,9 @@ type BookingRequest = {
   note: string;
 };
 
-function Index() {
+export function Index() {
   const [view, setView] = useState<AppView>("home");
+  const [accountMode, setAccountMode] = useState<AccountMode>("customer");
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<ServiceCategory | "All services">(
     "All services",
@@ -289,6 +292,7 @@ function Index() {
           <NavButton view="bookings" current={view} onSelect={changeView} icon={<CalendarDays />}>My bookings</NavButton>
           <NavButton view="messages" current={view} onSelect={changeView} icon={<MessageCircle />}>Messages</NavButton>
           <NavButton view="saved" current={view} onSelect={changeView} icon={<Heart />}>Saved pros</NavButton>
+          <NavButton view="profile" current={view} onSelect={changeView} icon={<UserRound />}>Profile</NavButton>
         </nav>
         <div className="sidebar-rule" />
         <div className="sidebar-caption">POPULAR NEAR YOU</div>
@@ -319,11 +323,11 @@ function Index() {
             <p>Friendly neighbourhood professionals, all in one place.</p>
             <span><MapPin size={13} /> Lagos, Nigeria</span>
           </div>
-          <div className="sidebar-profile">
+          <Button variant="ghost" className="sidebar-profile" aria-label="Profile for Amaka D." onClick={() => changeView("profile")}>
             <span className="profile-avatar">AD</span>
-            <span className="profile-copy"><strong>Amaka D.</strong><small>Client account</small></span>
+            <span className="profile-copy"><strong>Amaka D.</strong><small>{accountMode === "customer" ? "Customer account" : "Vendor account"}</small></span>
             <ChevronDown size={16} />
-          </div>
+          </Button>
         </div>
       </aside>
 
@@ -341,7 +345,7 @@ function Index() {
             </label>
             <span className="topbar-divider" />
             <div className="topbar-welcome"><span className="welcome-dot" />Around Lagos today</div>
-            <span className="profile-avatar topbar-avatar">AD</span>
+            <Button variant="ghost" size="icon" className="profile-avatar topbar-avatar" aria-label="Open profile for Amaka D." onClick={() => changeView("profile")}>AD</Button>
           </div>
         </header>
 
@@ -405,6 +409,22 @@ function Index() {
               </section>
             )
           )}
+          {view === "profile" && (
+            <ProfileScreen
+              accountMode={accountMode}
+              onSwitchMode={() => {
+                const nextMode = accountMode === "customer" ? "vendor" : "customer";
+                setAccountMode(nextMode);
+                changeView(nextMode === "vendor" ? "vendor" : "home");
+              }}
+            />
+          )}
+          {view === "vendor" && (
+            <VendorWorkspace onReturnToCustomer={() => {
+              setAccountMode("customer");
+              changeView("home");
+            }} />
+          )}
         </main>
         <MobileNavigation view={view} onSelect={changeView} />
       </div>
@@ -459,6 +479,8 @@ function viewLabel(view: AppView) {
   if (view === "bookings") return "My bookings";
   if (view === "messages") return "Messages";
   if (view === "saved") return "Saved pros";
+  if (view === "profile") return "Profile";
+  if (view === "vendor") return "Vendor mode";
   return "Home";
 }
 
@@ -706,6 +728,46 @@ function BookingsScreen({ bookings, onExplore }: { bookings: BookingRequest[]; o
       <span className="section-eyebrow">KEEP EVERYTHING IN ONE PLACE</span>
       <div className="standalone-heading"><div><h1>Your bookings</h1><p>Plans made easy, from first request to finished job.</p></div><Button onClick={onExplore}>Find a local pro <ArrowRight size={16} /></Button></div>
       {bookings.length ? <div className="booking-list">{bookings.map((booking) => <article className="booking-row" key={booking.id}><img src={booking.provider.image} alt="" width={816} height={816} loading="lazy" /><div className="booking-row-main"><span className="service-tag">{booking.provider.service}</span><h2>{booking.provider.business}</h2><p>{booking.provider.name} · {booking.provider.area}</p>{booking.note && <small className="booking-user-note">“{booking.note}”</small>}</div><div className="booking-row-date"><span><CalendarDays size={15} />{booking.date}</span><strong><i />Request sent</strong></div></article>)}</div> : <div className="bookings-empty"><div className="empty-illustration"><CalendarDays size={31} /></div><h2>Your next booking starts here.</h2><p>When you find your person, your request and its details will be waiting for you here.</p><Button onClick={onExplore}>Explore local pros <ArrowRight size={16} /></Button><span className="empty-note"><ShieldCheck size={14} /> No bookings yet — no problem.</span></div>}
+    </section>
+  );
+}
+
+function ProfileScreen({ accountMode, onSwitchMode }: { accountMode: AccountMode; onSwitchMode: () => void }) {
+  const isVendor = accountMode === "vendor";
+
+  return (
+    <section className="standalone-view profile-view">
+      <span className="section-eyebrow">YOUR ACCOUNT</span>
+      <div className="standalone-heading"><div><h1>Profile</h1><p>Your account and the way you use SHIFTNEAR.</p></div></div>
+      <div className="profile-summary">
+        <span className="profile-avatar profile-large-avatar">AD</span>
+        <div><h2>Amaka D.</h2><p>Lagos, Nigeria</p></div>
+        <span className="account-mode-badge">{isVendor ? "Vendor account" : "Customer account"}</span>
+      </div>
+      <section className="account-mode-panel" aria-labelledby="account-mode-title">
+        <span className="account-mode-icon"><BriefcaseBusiness size={20} /></span>
+        <div className="account-mode-copy">
+          <h2 id="account-mode-title">{isVendor ? "Your vendor workspace" : "Offer your services on SHIFTNEAR"}</h2>
+          <p>{isVendor ? "Vendor mode is on. You can switch back to your customer experience anytime." : "Switch to vendor mode when you’re ready to offer services to customers in Lagos."}</p>
+        </div>
+        <Button onClick={onSwitchMode}>
+          {isVendor ? "Switch to customer" : "Switch to vendor"}<ArrowRight size={16} />
+        </Button>
+      </section>
+    </section>
+  );
+}
+
+function VendorWorkspace({ onReturnToCustomer }: { onReturnToCustomer: () => void }) {
+  return (
+    <section className="standalone-view vendor-view">
+      <span className="section-eyebrow">VENDOR MODE</span>
+      <div className="standalone-heading"><div><h1>Your vendor workspace</h1><p>You’re now using SHIFTNEAR as a vendor.</p></div></div>
+      <div className="vendor-mode-notice">
+        <span className="account-mode-icon"><BriefcaseBusiness size={22} /></span>
+        <div><h2>Vendor mode is on</h2><p>Vendor tools and setup will appear here when they’re available.</p></div>
+        <Button variant="outline" onClick={onReturnToCustomer}>Return to customer experience</Button>
+      </div>
     </section>
   );
 }
