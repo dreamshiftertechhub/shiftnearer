@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { IntroFlow } from "@/components/IntroFlow";
+import { AuthFlow } from "@/components/AuthFlow";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -198,6 +199,7 @@ type BookingRequest = {
 
 export function Index() {
   const [introDone, setIntroDone] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
   const [view, setView] = useState<AppView>("home");
   const [accountMode, setAccountMode] = useState<AccountMode>("customer");
   const [query, setQuery] = useState("");
@@ -285,6 +287,16 @@ export function Index() {
   };
 
   if (!introDone) return <IntroFlow onDone={() => setIntroDone(true)} />;
+  if (!signedIn)
+    return (
+      <AuthFlow
+        onBack={() => setIntroDone(false)}
+        onDone={(role) => {
+          setAccountMode(role === "provider" ? "vendor" : "customer");
+          setSignedIn(true);
+        }}
+      />
+    );
 
   return (
     <div className="marketplace-shell">

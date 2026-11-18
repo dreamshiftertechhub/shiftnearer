@@ -1,7 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { act } from "react";
 
 import { routeTree } from "@/routeTree.gen";
 import { Index } from "@/routes/index";
@@ -21,6 +22,13 @@ describe("App routing", () => {
     render(<Index />);
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.change(screen.getByPlaceholderText("lawaldavid1213@gmail.com"), { target: { value: "amaka@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText("••••••••"), { target: { value: "secret123" } });
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    act(() => vi.advanceTimersByTime(800));
+    vi.useRealTimers();
 
     fireEvent.click(screen.getByRole("button", { name: "Profile for Amaka D." }));
     expect(screen.getByRole("heading", { name: "Profile" })).toBeInTheDocument();
