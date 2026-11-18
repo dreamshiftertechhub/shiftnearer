@@ -19,6 +19,8 @@ describe("App routing", () => {
 
   it("opens Profile and switches between customer and vendor modes", () => {
     render(<Index />);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Profile for Amaka D." }));
     expect(screen.getByRole("heading", { name: "Profile" })).toBeInTheDocument();

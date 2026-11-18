@@ -591,3 +591,30 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* SHIFTNEAR splash & onboarding (from supplied designs) */
+:root {
+  --sn-green: oklch(0.5 0.13 148);
+  --sn-green-soft: oklch(0.96 0.025 150);
+  --sn-splash-bg: oklch(0 0 0);
+  --sn-splash-fg: oklch(0.96 0 0);
+  --sn-ink: oklch(0.22 0.03 260);
+  --sn-muted: oklch(0.55 0.03 260);
+  --sn-onboard-bg: oklch(0.985 0.008 150);
+}
+.sn-splash { min-height: 100dvh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; background: var(--sn-splash-bg); color: var(--sn-splash-fg); border: 0; cursor: pointer; font-size: .85rem; animation: sn-fade .6s ease; }
+.sn-splash-logo { width: min(200px, 55vw); height: auto; }
+.sn-onboard { min-height: 100dvh; display: flex; justify-content: center; background: var(--sn-onboard-bg); padding: 2rem 1.5rem; }
+.sn-onboard-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; text-align: center; animation: sn-fade .45s ease; }
+.sn-onboard-art { width: 100%; height: auto; margin-top: 2rem; }
+.sn-dots { display: flex; gap: 4px; margin: 2.5rem 0 1rem; }
+.sn-dots span { width: 4px; height: 4px; border-radius: 9px; background: oklch(0.85 0.01 150); transition: width .3s; }
+.sn-dots span.is-active { width: 18px; background: var(--sn-green); }
+.sn-onboard h1 { font-size: 1.5rem; font-weight: 600; color: var(--sn-ink); }
+.sn-onboard p { margin-top: .9rem; color: var(--sn-muted); font-size: .9rem; line-height: 1.5; max-width: 32ch; }
+.sn-onboard-actions { width: 100%; margin-top: auto; padding-top: 2.5rem; display: grid; gap: 1rem; }
+.sn-btn-primary, .sn-btn-soft { height: 52px; border-radius: 10px; font-weight: 700; transition: transform .15s, filter .15s; }
+.sn-btn-primary { background: var(--sn-green); color: var(--sn-splash-fg); box-shadow: 0 4px 10px -4px var(--sn-green); }
+.sn-btn-soft { background: var(--sn-green-soft); color: var(--sn-ink); border: 1px solid oklch(0.88 0.03 150); }
+.sn-btn-primary:hover, .sn-btn-soft:hover { filter: brightness(1.05); transform: translateY(-1px); }
+@keyframes sn-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

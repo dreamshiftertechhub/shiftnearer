@@ -1,5 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { IntroFlow } from "@/components/IntroFlow";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -196,6 +197,7 @@ type BookingRequest = {
 };
 
 export function Index() {
+  const [introDone, setIntroDone] = useState(false);
   const [view, setView] = useState<AppView>("home");
   const [accountMode, setAccountMode] = useState<AccountMode>("customer");
   const [query, setQuery] = useState("");
@@ -281,6 +283,8 @@ export function Index() {
     setSentMessages((current) => [...current, trimmed]);
     setMessage("");
   };
+
+  if (!introDone) return <IntroFlow onDone={() => setIntroDone(true)} />;
 
   return (
     <div className="marketplace-shell">
