@@ -34,7 +34,7 @@ export function IntroFlow({ onDone }: { onDone: () => void }) {
     );
   }
 
-  const slide = slides[step];
+  const slide = slides[step] ?? slides[0]!;
   const last = step === slides.length - 1;
   return (
     <main className="sn-onboard">
