@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { IntroFlow } from "@/components/IntroFlow";
 import { AuthFlow } from "@/components/AuthFlow";
+import { VerifyFlow } from "@/components/VerifyFlow";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -286,12 +287,26 @@ export function Index() {
     setMessage("");
   };
 
+  const [verifyRole, setVerifyRole] = useState<"provider" | "customer" | null>(null);
   if (!introDone) return <IntroFlow onDone={() => setIntroDone(true)} />;
+  if (verifyRole)
+    return (
+      <VerifyFlow
+        role={verifyRole}
+        onBack={() => setVerifyRole(null)}
+        onDone={() => {
+          setAccountMode(verifyRole === "provider" ? "vendor" : "customer");
+          setVerifyRole(null);
+          setSignedIn(true);
+        }}
+      />
+    );
   if (!signedIn)
     return (
       <AuthFlow
         onBack={() => setIntroDone(false)}
-        onDone={(role) => {
+        onDone={(role, _name, isNew) => {
+          if (isNew) return setVerifyRole(role);
           setAccountMode(role === "provider" ? "vendor" : "customer");
           setSignedIn(true);
         }}

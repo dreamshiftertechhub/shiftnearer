@@ -3,7 +3,7 @@ import { ChevronLeft, Lock, Mail, User, Eye, EyeOff } from "lucide-react";
 
 type Role = "provider" | "customer";
 
-export function AuthFlow({ onBack, onDone }: { onBack: () => void; onDone: (role: Role, name: string) => void }) {
+export function AuthFlow({ onBack, onDone }: { onBack: () => void; onDone: (role: Role, name: string, isNew: boolean) => void }) {
   const [screen, setScreen] = useState<"signup" | "signin">("signup");
   const [role, setRole] = useState<Role>("customer");
   const [name, setName] = useState("");
@@ -24,7 +24,7 @@ export function AuthFlow({ onBack, onDone }: { onBack: () => void; onDone: (role
     if (password.length < 6) return setError("Password must be at least 6 characters.");
     setError("");
     setLoading(true);
-    setTimeout(() => onDone(role, name.trim() || email.split("@")[0]!), 700);
+    setTimeout(() => onDone(role, name.trim() || email.split("@")[0]!, signup), 700);
   }
 
   function swap(next: "signup" | "signin") {
