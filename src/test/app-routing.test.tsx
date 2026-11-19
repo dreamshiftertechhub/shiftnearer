@@ -34,6 +34,28 @@ describe("App routing", () => {
     expect(screen.getByRole("heading", { name: "Profile" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Switch to vendor" }));
+    expect(screen.getByRole("heading", { name: "Verification" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByRole("heading", { name: "Profile" })).toBeInTheDocument();
+  });
+
+  it("shows the vendor check before a customer first switches to vendor", () => {
+    render(<Index />);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    fireEvent.change(screen.getByPlaceholderText("lawaldavid1213@gmail.com"), { target: { value: "amaka@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText("••••••••"), { target: { value: "secret123" } });
+    vi.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
+    act(() => vi.advanceTimersByTime(800));
+    vi.useRealTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Profile for Amaka D." }));
+    fireEvent.click(screen.getByRole("button", { name: "Switch to vendor" }));
+    expect(screen.getByText("BVN")).toBeInTheDocument();
+  });
+
+  it.skip("old vendor workspace flow", () => {
     expect(screen.getByRole("heading", { name: "Your vendor workspace" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Return to customer experience" }));

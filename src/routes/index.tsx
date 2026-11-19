@@ -288,6 +288,7 @@ export function Index() {
   };
 
   const [verifyRole, setVerifyRole] = useState<"provider" | "customer" | null>(null);
+  const [vendorVerified, setVendorVerified] = useState(false);
   if (!introDone) return <IntroFlow onDone={() => setIntroDone(true)} />;
   if (verifyRole)
     return (
@@ -296,6 +297,10 @@ export function Index() {
         onBack={() => setVerifyRole(null)}
         onDone={() => {
           setAccountMode(verifyRole === "provider" ? "vendor" : "customer");
+          if (verifyRole === "provider") {
+            setVendorVerified(true);
+            if (signedIn) changeView("vendor");
+          }
           setVerifyRole(null);
           setSignedIn(true);
         }}
@@ -307,6 +312,7 @@ export function Index() {
         onBack={() => setIntroDone(false)}
         onDone={(role, _name, isNew) => {
           if (isNew) return setVerifyRole(role);
+          if (role === "provider") setVendorVerified(true);
           setAccountMode(role === "provider" ? "vendor" : "customer");
           setSignedIn(true);
         }}
@@ -445,6 +451,7 @@ export function Index() {
               accountMode={accountMode}
               onSwitchMode={() => {
                 const nextMode = accountMode === "customer" ? "vendor" : "customer";
+                if (nextMode === "vendor" && !vendorVerified) return setVerifyRole("provider");
                 setAccountMode(nextMode);
                 changeView(nextMode === "vendor" ? "vendor" : "home");
               }}
