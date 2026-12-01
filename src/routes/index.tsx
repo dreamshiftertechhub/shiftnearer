@@ -7,15 +7,20 @@ import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
+  Bell,
   BriefcaseBusiness,
+  Camera,
   CalendarDays,
   Check,
   ChevronDown,
+  ChevronLeft,
   Clock3,
   Droplets,
   Heart,
+  Hammer,
   Home,
   MapPin,
+  Plus,
   MessageCircle,
   PartyPopper,
   Search,
@@ -25,11 +30,13 @@ import {
   Snowflake,
   Sparkles,
   Star,
+  Trash2,
   Truck,
   UserRound,
   Zap,
   Scissors,
 } from "lucide-react";
+import shiftnearLogo from "@/assets/shiftnear-logo.png.asset.json";
 import cleaningPortrait from "@/assets/provider-cleaning.jpg";
 import electricianPortrait from "@/assets/provider-electrician.jpg";
 import hairPortrait from "@/assets/provider-hair.jpg";
@@ -43,19 +50,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Switch } from "@/components/ui/switch";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dreamshifter Tech Hub — Trusted local services in Lagos" },
+      { title: "ShiftNear — Find trusted local services in Lagos" },
       {
         name: "description",
-        content: "Find and book trusted home and lifestyle service providers across Lagos.",
+        content: "Find and book trusted local professionals across Lagos, Nigeria.",
       },
-      { property: "og:title", content: "Dreamshifter Tech Hub — Local help, made easy" },
+      { property: "og:title", content: "ShiftNear — Find trusted local services in Lagos" },
       {
         property: "og:description",
-        content: "Discover trusted local professionals and book the help you need across Lagos.",
+        content: "Discover trusted local professionals and book the help you need across Lagos, Nigeria.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -69,12 +77,46 @@ type ServiceCategory =
   | "Electrical"
   | "Plumbing"
   | "Hair & beauty"
+  | "Carpentry"
   | "Moving"
   | "Laundry"
   | "AC repair"
   | "Events";
-type AppView = "home" | "bookings" | "messages" | "saved" | "profile" | "vendor";
+type AppView = "home" | "search" | "bookings" | "messages" | "saved" | "profile" | "vendor";
 type AccountMode = "customer" | "vendor";
+
+type AccountProfile = { fullName: string; email: string; phone: string };
+type ServicePrice = { id: string; name: string; amount: string; unit: string };
+type BusinessProfile = {
+  name: string;
+  industry: string;
+  address: string;
+  area: string;
+  about: string;
+  travelFee: string;
+  isLive: boolean;
+  prices: ServicePrice[];
+};
+
+const BUSINESS_CURRENCY = "NGN";
+const BUSINESS_INDUSTRIES = [
+  "Beauty & Skincare",
+  "Hair & beauty",
+  "Fashion & Apparel",
+  "Electronics & Gadgets",
+  "Food & Groceries",
+  "Furniture & Homes",
+  "Health & Wellness",
+  "Services",
+  "Digital Products",
+  "Other",
+];
+
+const HAIR_BEAUTY_REFERENCES = [
+  { name: "Wash & drying", amount: "3300", unit: "per service" },
+  { name: "Regular cornrows", amount: "4500", unit: "per service" },
+  { name: "Knotless braids · medium", amount: "30000", unit: "per service" },
+];
 
 type Provider = {
   id: number;
@@ -179,17 +221,38 @@ const providers: Provider[] = [
 ];
 
 const categories = [
-  { name: "Cleaning" as const, icon: Sparkles, tone: "mint" },
-  { name: "Electrical" as const, icon: Zap, tone: "citrus" },
   { name: "Plumbing" as const, icon: Droplets, tone: "sky" },
   { name: "Hair & beauty" as const, icon: Scissors, tone: "rose" },
+  { name: "Carpentry" as const, icon: Hammer, tone: "citrus" },
+  { name: "Cleaning" as const, icon: Sparkles, tone: "mint" },
+  { name: "Electrical" as const, icon: Zap, tone: "citrus" },
   { name: "Moving" as const, icon: Truck, tone: "lavender" },
   { name: "Laundry" as const, icon: Shirt, tone: "peach" },
   { name: "AC repair" as const, icon: Snowflake, tone: "sky" },
   { name: "Events" as const, icon: PartyPopper, tone: "citrus" },
 ];
 
-const areas = ["All Lagos", "Ikeja", "Lekki", "Yaba", "Surulere", "Victoria Island", "Ikoyi"];
+const areas = ["All Lagos", "Yaba", "Lekki", "Ikeja", "Surulere", "Victoria Island", "Ikoyi", "Maryland"];
+
+function displayArea(area: string) {
+  return area === "All Lagos" ? area : `${area}, Lagos`;
+}
+
+function initialsFor(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+function formatNaira(value: string) {
+  const amount = Number(value);
+  return Number.isFinite(amount)
+    ? new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 }).format(amount)
+    : value;
+}
 
 type BookingRequest = {
   id: number;
