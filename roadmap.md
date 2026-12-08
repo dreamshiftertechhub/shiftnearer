@@ -1,3 +1,4 @@
+- [ ] Use the uploaded provider-profile designs for customer and owner views, actions, sharing, and profile editing.
 - [ ] Match the mobile home to the supplied Shiftnear screen and add the location choice flow.
 - [ ] Expand Profile with editable account and business details, address, and Hair & beauty prices in NGN.
 - [ ] Add the supplied business details, chat menu, booking card, withdrawal, and connection-lost mobile screens.
